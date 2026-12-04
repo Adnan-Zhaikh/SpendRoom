@@ -56,3 +56,9 @@ body {
 .inp { @apply w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-sm text-ink outline-none placeholder:text-mut focus:border-accent; }
 .btn { @apply rounded-xl border border-line bg-card px-4 py-2.5 text-sm text-ink hover:bg-bg; }
 .btn-p { @apply rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50; }
+
+/* Keep content clear of phone notches and home bars when installed */
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

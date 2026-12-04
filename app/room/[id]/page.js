@@ -59,6 +59,7 @@ export default function Room() {
       if (!r.ok) return setStatus('error');
       setItems((await r.json()).expenses);
       setStatus('ok');
+      try { localStorage.setItem('sr_room', id); } catch {}
     } catch { setStatus('error'); }
   }, [id, month]);
 
@@ -114,6 +115,11 @@ export default function Room() {
     load();
   }
 
+  function leave() {
+    try { localStorage.removeItem('sr_room'); } catch {}
+    router.push('/');
+  }
+
   async function copy() {
     try { await navigator.clipboard.writeText(id); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
   }
@@ -122,7 +128,7 @@ export default function Room() {
     return (
       <div className="card space-y-3">
         <p>Room <b>{id}</b> was not found.</p>
-        <button className="btn" onClick={() => router.push('/')}>Back</button>
+        <button className="btn" onClick={leave}>Back</button>
       </div>
     );
 
@@ -135,7 +141,7 @@ export default function Room() {
           <span className="rounded-lg bg-soft px-2 py-1 font-mono font-bold tracking-wider text-accent">{id}</span>
           <button className="ml-2 text-xs text-mut underline" onClick={copy}>{copied ? 'Copied' : 'Copy ID'}</button>
         </div>
-        <button className="btn" onClick={() => router.push('/')}>Leave</button>
+        <button className="btn" onClick={leave}>Leave</button>
       </div>
 
       {status === 'error' && <p className="text-sm text-danger">Could not reach the server. Retrying…</p>}

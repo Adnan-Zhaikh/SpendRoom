@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function Home() {
@@ -7,6 +7,13 @@ export default function Home() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+
+  useEffect(() => {
+    try {
+      const last = localStorage.getItem('sr_room');
+      if (last) router.replace('/room/' + last);
+    } catch {}
+  }, [router]);
 
   async function create() {
     setBusy(true); setErr('');
