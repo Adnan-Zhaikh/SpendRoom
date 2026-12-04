@@ -31,8 +31,8 @@ export default function Home() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-4xl font-bold text-transparent">SpendRoom</h1>
-        <p className="mt-2 text-slate-400">Track monthly spending by tag. Share one room with your family using a room ID.</p>
+        <h1 className="text-4xl font-bold">SpendRoom</h1>
+        <p className="mt-2 text-mut">Track monthly spending by tag. Share one room with your family using a room ID.</p>
       </div>
 
       <form onSubmit={join} className="card space-y-3">
@@ -46,9 +46,9 @@ export default function Home() {
       <div className="card space-y-3">
         <h2 className="font-semibold">New here?</h2>
         <button className="btn-p" onClick={create} disabled={busy}>{busy ? 'Creating…' : 'Create a new room'}</button>
-        <p className="text-xs text-slate-400">Only expenses are stored: amount, tag, note, date, the name you type, and an optional receipt photo.</p>
+        <p className="text-xs text-mut">Only expenses are stored: amount, tag, note, date, the name you type, and an optional receipt photo.</p>
       </div>
-      {err && <p className="text-sm text-rose-400">{err}</p>}
+      {err && <p className="text-sm text-danger">{err}</p>}
     </div>
   );
 }

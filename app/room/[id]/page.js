@@ -22,14 +22,14 @@ async function shrink(file) {
 
 function Bars({ data, total }) {
   const rows = Object.entries(data).sort((a, b) => b[1] - a[1]);
-  if (!rows.length) return <p className="text-sm text-slate-500">No data yet.</p>;
+  if (!rows.length) return <p className="text-sm text-mut">No data yet.</p>;
   return rows.map(([k, v]) => (
     <div key={k} className="my-2 grid grid-cols-[90px_1fr_auto] items-center gap-3 text-sm">
       <span className="truncate">{k}</span>
-      <div className="h-3 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style={{ width: `${(v / total) * 100}%` }} />
+      <div className="h-3 overflow-hidden rounded-full bg-line">
+        <div className="h-full rounded-full bg-accent" style={{ width: `${(v / total) * 100}%` }} />
       </div>
-      <span className="text-slate-300">{inr.format(v)} · {Math.round((v / total) * 100)}%</span>
+      <span className="text-ink">{inr.format(v)} · {Math.round((v / total) * 100)}%</span>
     </div>
   ));
 }
@@ -131,14 +131,14 @@ export default function Room() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Expenses</h1>
-          <span className="text-sm text-slate-400">Room </span>
-          <span className="rounded-lg bg-emerald-400/15 px-2 py-1 font-mono font-bold tracking-wider text-emerald-300">{id}</span>
-          <button className="ml-2 text-xs text-slate-400 underline" onClick={copy}>{copied ? 'Copied' : 'Copy ID'}</button>
+          <span className="text-sm text-mut">Room </span>
+          <span className="rounded-lg bg-soft px-2 py-1 font-mono font-bold tracking-wider text-accent">{id}</span>
+          <button className="ml-2 text-xs text-mut underline" onClick={copy}>{copied ? 'Copied' : 'Copy ID'}</button>
         </div>
         <button className="btn" onClick={() => router.push('/')}>Leave</button>
       </div>
 
-      {status === 'error' && <p className="text-sm text-rose-400">Could not reach the server. Retrying…</p>}
+      {status === 'error' && <p className="text-sm text-danger">Could not reach the server. Retrying…</p>}
 
       <form onSubmit={add} className="card space-y-3">
         <h2 className="font-semibold">Add expense</h2>
@@ -149,15 +149,15 @@ export default function Room() {
           <input className="inp" placeholder="Note (optional)" maxLength={120} value={form.note} onChange={set('note')} />
           <input className="inp" type="date" required value={form.date} onChange={set('date')} />
           <input className="inp" placeholder="Your name" maxLength={30} required value={form.who} onChange={set('who')} />
-          <label className="inp cursor-pointer text-slate-400">
+          <label className="inp cursor-pointer text-mut">
             {receipt ? 'Receipt attached ✓' : 'Attach receipt photo (optional)'}
             <input type="file" accept="image/*" className="hidden" onChange={pick} />
           </label>
         </div>
         <div className="flex items-center gap-3">
           <button className="btn-p" disabled={busy}>{busy ? 'Saving…' : 'Add expense'}</button>
-          {receipt && <button type="button" className="text-xs text-slate-400 underline" onClick={() => setReceipt(null)}>Remove receipt</button>}
-          {err && <span className="text-sm text-rose-400">{err}</span>}
+          {receipt && <button type="button" className="text-xs text-mut underline" onClick={() => setReceipt(null)}>Remove receipt</button>}
+          {err && <span className="text-sm text-danger">{err}</span>}
         </div>
       </form>
 
@@ -166,9 +166,9 @@ export default function Room() {
           <h2 className="font-semibold">Dashboard</h2>
           <input className="inp !w-auto" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
         </div>
-        <p className="mt-4 text-sm text-slate-400">Total spent</p>
+        <p className="mt-4 text-sm text-mut">Total spent</p>
         <p className="text-4xl font-bold">{inr.format(total)}</p>
-        <p className="text-sm text-slate-500">{items.length} expense{items.length === 1 ? '' : 's'} this month</p>
+        <p className="text-sm text-mut">{items.length} expense{items.length === 1 ? '' : 's'} this month</p>
         <h3 className="mb-1 mt-5 text-sm font-semibold">Where the money goes</h3>
         <Bars data={byTag} total={total || 1} />
         <h3 className="mb-1 mt-5 text-sm font-semibold">Who spent</h3>
@@ -177,18 +177,18 @@ export default function Room() {
 
       <div className="card">
         <h2 className="mb-2 font-semibold">Entries</h2>
-        {!items.length && <p className="text-sm text-slate-500">Nothing logged for this month.</p>}
+        {!items.length && <p className="text-sm text-mut">Nothing logged for this month.</p>}
         {items.map((e) => (
-          <div key={e.id} className="flex items-start justify-between gap-3 border-t border-white/10 py-3 first:border-0">
+          <div key={e.id} className="flex items-start justify-between gap-3 border-t border-line py-3 first:border-0">
             <div className="min-w-0">
-              <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-xs font-semibold text-emerald-300">{e.tag}</span>
+              <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-semibold text-accent">{e.tag}</span>
               <span className="ml-2 text-sm">{e.note}</span>
-              <div className="text-xs text-slate-500">{e.date} · {e.who}</div>
-              {e.has_receipt && <button className="mt-1 text-xs text-cyan-300 underline" onClick={() => setViewing(`/api/rooms/${id}/expenses/${e.id}/receipt`)}>View receipt</button>}
+              <div className="text-xs text-mut">{e.date} · {e.who}</div>
+              {e.has_receipt && <button className="mt-1 text-xs text-accent underline" onClick={() => setViewing(`/api/rooms/${id}/expenses/${e.id}/receipt`)}>View receipt</button>}
             </div>
             <div className="text-right">
               <div className="font-semibold">{inr.format(e.amount)}</div>
-              <button className="text-xs text-rose-400" onClick={() => del(e.id)}>Delete</button>
+              <button className="text-xs text-danger" onClick={() => del(e.id)}>Delete</button>
             </div>
           </div>
         ))}

@@ -2,14 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light theme (default) */
+:root {
+  --bg: 247 247 245;
+  --card: 255 255 255;
+  --ink: 24 24 27;
+  --mut: 113 113 122;
+  --line: 228 228 231;
+  --accent: 79 70 229;
+  --accent-ink: 255 255 255;
+  --soft: 238 238 253;
+  --danger: 220 38 38;
+  color-scheme: light;
+}
+
+/* Dark theme: follows the system unless the user picked a theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: 15 17 21;
+    --card: 23 26 33;
+    --ink: 237 237 240;
+    --mut: 148 150 160;
+    --line: 42 46 56;
+    --accent: 129 140 248;
+    --accent-ink: 15 17 21;
+    --soft: 30 33 54;
+    --danger: 248 113 113;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: 15 17 21;
+  --card: 23 26 33;
+  --ink: 237 237 240;
+  --mut: 148 150 160;
+  --line: 42 46 56;
+  --accent: 129 140 248;
+  --accent-ink: 15 17 21;
+  --soft: 30 33 54;
+  --danger: 248 113 113;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
 body {
-  background: radial-gradient(1200px 600px at 10% -10%, #1e3a8a55, transparent),
-              radial-gradient(900px 500px at 100% 0%, #0f766e55, transparent), #0a0f1a;
-  background-attachment: fixed;
-  color: #e6edf7;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
   min-height: 100vh;
 }
-.card { @apply rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur; }
-.inp { @apply w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-sm outline-none focus:border-emerald-400/60; }
-.btn { @apply rounded-xl border border-white/10 bg-white/10 px-4 py-2.5 text-sm hover:bg-white/15; }
-.btn-p { @apply rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-900 hover:opacity-90 disabled:opacity-50; }
+.card { @apply rounded-2xl border border-line bg-card p-4; }
+.inp { @apply w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-sm text-ink outline-none placeholder:text-mut focus:border-accent; }
+.btn { @apply rounded-xl border border-line bg-card px-4 py-2.5 text-sm text-ink hover:bg-bg; }
+.btn-p { @apply rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50; }
